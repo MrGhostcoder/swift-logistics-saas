@@ -399,6 +399,8 @@ export type Database = {
           created_at: string
           invitee_id: string
           inviter_id: string
+          reversal_note: string | null
+          reversed_at: string | null
           topup_id: string
         }
         ComputedFields: never
@@ -407,6 +409,8 @@ export type Database = {
           created_at?: string
           invitee_id: string
           inviter_id: string
+          reversal_note?: string | null
+          reversed_at?: string | null
           topup_id: string
         }
         Update: {
@@ -414,6 +418,8 @@ export type Database = {
           created_at?: string
           invitee_id?: string
           inviter_id?: string
+          reversal_note?: string | null
+          reversed_at?: string | null
           topup_id?: string
         }
         Relationships: [
@@ -697,6 +703,10 @@ export type Database = {
       }
       admin_set_codes: {
         Args: { _codes_total: number; _user_id: string }
+        Returns: undefined
+      }
+      admin_set_referral_reward: {
+        Args: { _note?: string; _reverse: boolean; _topup_id: string }
         Returns: undefined
       }
       approve_payment: { Args: { _payment_id: string }; Returns: undefined }

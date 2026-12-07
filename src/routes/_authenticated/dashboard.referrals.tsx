@@ -31,7 +31,7 @@ function ReferralsPage() {
     },
   });
   const link = data.data ? `${window.location.origin}/signup?ref=${data.data.code}` : "";
-  const earned = (data.data?.rewards ?? []).reduce((s, r) => s + Number(r.amount), 0);
+  const earned = (data.data?.rewards ?? []).filter((r) => !r.reversed_at).reduce((s, r) => s + Number(r.amount), 0);
   const coins = (n: number) => `${n.toLocaleString(undefined, { maximumFractionDigits: 2 })} coins`;
 
   return (
@@ -60,7 +60,7 @@ function ReferralsPage() {
             {data.data!.rewards.map((r) => (
               <div key={r.topup_id} className="flex justify-between p-4 text-sm">
                 <span>Approved invited-user top-up</span>
-                <span className="text-right"><b className="text-success">+{coins(Number(r.amount))}</b><br /><span className="text-xs text-muted-foreground">{formatDate(r.created_at)}</span></span>
+                <span className="text-right"><b className={r.reversed_at ? "text-muted-foreground line-through" : "text-success"}>+{coins(Number(r.amount))}</b><br /><span className="text-xs text-muted-foreground">{formatDate(r.created_at)}</span></span>
               </div>
             ))}
           </div>
