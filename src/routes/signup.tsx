@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AuthShell, FreeTrackingBadge } from "@/components/AuthShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,6 +36,11 @@ function SignupPage() {
     confirm: "",
   });
   const [loading, setLoading] = useState(false);
+  const [referral, setReferral] = useState("");
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("ref")?.trim().toLowerCase() || localStorage.getItem("swift_ref") || "";
+    if (/^[a-f0-9]{32}$/.test(code)) { localStorage.setItem("swift_ref", code); setReferral(code); }
+  }, []);
 
   function set(k: string, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
@@ -53,7 +58,7 @@ function SignupPage() {
       password: form.password,
       options: {
         emailRedirectTo: `${window.location.origin}/dashboard`,
-        data: { full_name: form.full_name, phone: form.phone },
+        data: { full_name: form.full_name, phone: form.phone, ...(referral ? { referral_code: referral } : {}) },
       },
     });
     setLoading(false);
@@ -72,6 +77,7 @@ function SignupPage() {
           <div className="mt-4">
             <FreeTrackingBadge />
           </div>
+          {referral && <p className="mt-3 rounded-xl bg-primary/10 p-3 text-sm font-medium text-primary">You were invited to SwiftTrack.</p>}
           <div className="mt-6">
             <GoogleButton label="Sign up with Google" />
           </div>

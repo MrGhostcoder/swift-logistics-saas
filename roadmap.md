@@ -1,9 +1,9 @@
 # SwiftTrack roadmap
 
 ## Referrals
-- [ ] Add personal invite links, new-user attribution, and referral history
-- [ ] Credit inviter wallet bonuses only after approved USDT top-ups, with duplicate/self-referral protection — awaiting bonus amount and first-versus-every-purchase choice
-- [ ] Test signup attribution and approved, pending, rejected, and repeat top-up rewards
+- [x] Add personal invite links, new-user attribution, and referral history
+- [x] Credit inviter wallet coins at 10% of every approved referred USDT top-up, with duplicate/self-referral protection
+- [x] Tested approved, rejected and repeated approval rewards (rolled-back data check)
 
 ## Mobile tracking
 - [x] Compact tracking lookup/results and inline lightweight parcel scene
