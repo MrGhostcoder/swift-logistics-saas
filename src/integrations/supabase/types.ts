@@ -19,6 +19,7 @@ export type Database = {
           key: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           value?: string
@@ -40,6 +41,7 @@ export type Database = {
           tracking_code_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -81,6 +83,7 @@ export type Database = {
           tracking_code_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -120,6 +123,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           in_app_popups?: boolean
           push_account?: boolean
@@ -151,6 +155,7 @@ export type Database = {
           tracking_code_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -202,6 +207,7 @@ export type Database = {
           verified_at: string | null
           verified_onchain: boolean
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount?: number
@@ -257,6 +263,7 @@ export type Database = {
           price: number
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code_limit?: number
@@ -297,6 +304,7 @@ export type Database = {
           subscription_status: Database["public"]["Enums"]["sub_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_status?: string
           codes_total?: number
@@ -342,6 +350,7 @@ export type Database = {
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_label?: string
@@ -365,6 +374,7 @@ export type Database = {
           code: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code?: string
           user_id: string
@@ -391,6 +401,7 @@ export type Database = {
           inviter_id: string
           topup_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -435,6 +446,7 @@ export type Database = {
           invitee_id: string
           inviter_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           invitee_id: string
@@ -492,6 +504,7 @@ export type Database = {
           user_id: string | null
           weight: string | null
         }
+        ComputedFields: never
         Insert: {
           carrier?: string
           code: string
@@ -562,6 +575,7 @@ export type Database = {
           title: string
           tracking_code_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           location?: string | null
@@ -596,6 +610,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -621,6 +636,7 @@ export type Database = {
           tx_hash: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount: number
@@ -661,7 +677,7 @@ export type Database = {
     }
     Functions: {
       admin_list_roles: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
@@ -685,16 +701,19 @@ export type Database = {
       }
       approve_payment: { Args: { _payment_id: string }; Returns: undefined }
       claim_referral: { Args: { _code: string }; Returns: boolean }
-      generate_tracking_code: { Args: never; Returns: string }
+      generate_tracking_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_checkout_settings: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           key: string
           value: string
         }[]
       }
       get_public_settings: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           key: string
           value: string
@@ -708,8 +727,8 @@ export type Database = {
         }
         Returns: boolean
       }
-      my_referral_code: { Args: never; Returns: string }
-      my_wallet_balance: { Args: never; Returns: number }
+      my_referral_code: { Args: Record<PropertyKey, never>; Returns: string }
+      my_wallet_balance: { Args: Record<PropertyKey, never>; Returns: number }
       register_push_token: {
         Args: { _label: string; _token: string }
         Returns: undefined
@@ -727,7 +746,10 @@ export type Database = {
         Args: { _body: string; _code: string; _sender_name: string }
         Returns: undefined
       }
-      send_test_notification: { Args: never; Returns: string }
+      send_test_notification: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       settle_payment_onchain: {
         Args: { _amount: number; _payment_id: string; _tx_hash: string }
         Returns: undefined
