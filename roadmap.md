@@ -1,5 +1,9 @@
 # SwiftTrack roadmap
 
+## Safe admin transaction checks
+- [ ] Exercise pending top-up approval and referral reversal using temporary customers only
+- [ ] Check duplicate protection, balances and cleanup; fix any issues found
+
 ## Referrals
 - [x] Add personal invite links, new-user attribution, and referral history
 - [x] Credit inviter wallet coins at 10% of every approved referred USDT top-up, with duplicate/self-referral protection
