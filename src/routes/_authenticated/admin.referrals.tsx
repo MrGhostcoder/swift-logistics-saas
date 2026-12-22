@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { EmptyState, Skeletons } from "@/components/brand";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate } from "@/lib/swift";
+import { activeReferralCoins } from "@/lib/referral-balance";
 
 export const Route = createFileRoute("/_authenticated/admin/referrals")({
   head: () => ({ meta: [{ title: "Referral Bonuses — SwiftTrack Admin" }, { name: "description", content: "Review and manage referral bonuses." }] }),
@@ -36,7 +37,7 @@ function AdminReferrals() {
     mutationFn: async ({ id, reverse }: { id: string; reverse: boolean }) => {
       const note = reverse ? window.prompt("Reason for reversing this bonus?") : null;
       if (reverse && note === null) return false;
-      const { error } = await supabase.rpc("admin_set_referral_reward", { _topup_id: id, _reverse: reverse, _note: note ?? undefined });
+      const { error } = await supabase.rpc("admin_set_referral_reward", { _topup_id: id, _reverse: reverse, _note: note ?? "" });
       if (error) throw error;
       return true;
     },
@@ -49,7 +50,8 @@ function AdminReferrals() {
   });
 
   if (data.isLoading) return <Skeletons rows={4} />;
-  const d = data.data!;
+  if (data.isError || !data.data) return <EmptyState icon={Gift} title="Could not load referral bonuses" description="Please refresh the page to try again." />;
+  const d = data.data;
   const active = d.rewards.filter((r) => !r.reversed_at);
   const term = q.trim().toLowerCase();
   const rows = d.rewards.filter((r) => !term || `${d.name(r.inviter_id)} ${d.name(r.invitee_id)}`.toLowerCase().includes(term));
@@ -60,7 +62,7 @@ function AdminReferrals() {
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat icon={Users} value={String(d.refs.length)} label="Referred users" />
         <Stat icon={Gift} value={String(active.length)} label="Active bonuses" />
-        <Stat icon={Gift} value={coins(active.reduce((s, r) => s + Number(r.amount), 0))} label="Coins paid" />
+        <Stat icon={Gift} value={coins(activeReferralCoins(d.rewards))} label="Coins paid" />
       </div>
       <Input placeholder="Search inviter or invited user" value={q} onChange={(e) => setQ(e.target.value)} className="max-w-sm" />
       {rows.length === 0 ? (

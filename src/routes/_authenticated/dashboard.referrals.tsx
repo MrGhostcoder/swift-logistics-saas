@@ -7,6 +7,7 @@ import { EmptyState, Skeletons } from "@/components/brand";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/hooks/useAuth";
 import { formatDate } from "@/lib/swift";
+import { activeReferralCoins } from "@/lib/referral-balance";
 
 export const Route = createFileRoute("/_authenticated/dashboard/referrals")({
   head: () => ({ meta: [{ title: "Referrals — SwiftTrack" }, { name: "description", content: "Invite users and earn wallet coin bonuses." }] }),
@@ -31,7 +32,7 @@ function ReferralsPage() {
     },
   });
   const link = data.data ? `${window.location.origin}/signup?ref=${data.data.code}` : "";
-  const earned = (data.data?.rewards ?? []).filter((r) => !r.reversed_at).reduce((s, r) => s + Number(r.amount), 0);
+  const earned = activeReferralCoins(data.data?.rewards ?? []);
   const coins = (n: number) => `${n.toLocaleString(undefined, { maximumFractionDigits: 2 })} coins`;
 
   return (
